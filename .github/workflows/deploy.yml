@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-love
+  group: deploy-love-tree
   cancel-in-progress: true
 
 jobs:
@@ -34,16 +34,16 @@ jobs:
             --exclude='.git*' \
             --exclude='.user.ini' \
             --exclude='*.log' \
-            ./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:/www/wwwroot/love.21212121.xyz/
+            ./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:/www/wwwroot/love.21212121.xyz/tree/
 
       - name: 修复服务器权限
         run: |
           ssh -i ~/.ssh/deploy_key -p ${{ secrets.SERVER_PORT || 22 }} -o StrictHostKeyChecking=no ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} << 'EOF'
             set -e
-            cd /www/wwwroot/love.21212121.xyz
+            cd /www/wwwroot/love.21212121.xyz/tree
             if [ -f .user.ini ]; then chattr -i .user.ini 2>/dev/null || true; fi
             chown -R www:www .
             chmod -R 755 .
             if [ -f .user.ini ]; then chattr +i .user.ini 2>/dev/null || true; fi
-            echo "爱心树 自动部署完成！"
+            echo "爱心树 自动部署完成 (tree/)！"
           EOF
