@@ -429,26 +429,30 @@
         var audioEl = document.getElementById('bgmMusic');
         var toggleBtn = document.getElementById('musicToggle');
         if (toggleBtn && audioEl) {
-            toggleBtn.addEventListener('click', function() {
+            var syncMusicUi = function() {
+                toggleBtn.classList.toggle('paused', audioEl.paused);
+            };
+            syncMusicUi();
+            audioEl.addEventListener('play', syncMusicUi);
+            audioEl.addEventListener('pause', syncMusicUi);
+
+            toggleBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
                 if (audioEl.paused) {
-                    audioEl.play().then(function() {
-                        toggleBtn.classList.remove('paused');
-                    }).catch(function(err) {
+                    audioEl.play().then(syncMusicUi).catch(function(err) {
+                        syncMusicUi();
                         console.log('Play blocked', err);
                     });
                 } else {
                     audioEl.pause();
-                    toggleBtn.classList.add('paused');
+                    syncMusicUi();
                 }
             });
             // 页面首次点击自动尝试恢复音频
             document.body.addEventListener('click', function oncePlay() {
                 if (audioEl.paused) {
-                    audioEl.play().then(function() {
-                        toggleBtn.classList.remove('paused');
-                    }).catch(function() {});
+                    audioEl.play().then(syncMusicUi).catch(syncMusicUi);
                 }
-                document.body.removeEventListener('click', oncePlay);
             }, { once: true });
         }
     })();
