@@ -5,8 +5,8 @@
 - **线上访问路径**：`https://love.21212121.xyz/tree/`（作为《如何与女生相处》站点特设的浪漫彩蛋子入口）
 - **技术栈**：HTML5 Canvas / Jscex / jQuery / CSS3
 - **静态资产 CDN 加速**：
-  - 前端依赖库（jQuery、Jscex 体系全套脚本与样式）已托管至又拍云 CDN：`https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/`。
-  - 背景音频大文件（`520.mp3`，2.84MB）已迁移至又拍云对象存储：`https://guzhicdn.21212121.xyz/asite/assets/audio/520.mp3`，杜绝播放器占用腾讯云服务器出网带宽。
+  - 前端依赖库（jQuery、Jscex 体系全套脚本与样式）已托管至多吉云 CDN：`https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/`。
+  - 背景音频大文件（`520.mp3`，2.84MB）已迁移至多吉云对象存储：`https://guzhicdn.21212121.xyz/asite/assets/audio/520.mp3`，杜绝播放器占用腾讯云服务器出网带宽。
 - **生产服务器根目录**：`/www/wwwroot/love.21212121.xyz/tree/`
 - **自动化部署**：通过 GitHub Actions 联动，代码提交至 `main` 分支后自动同步至生产环境。
 
