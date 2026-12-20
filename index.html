@@ -8,11 +8,11 @@
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
         <meta name="googlebot" content="index, follow">
         <meta name="baiduspider" content="index, follow">
-        <link rel="canonical" href="https://love.21212121.xyz/">
+        <link rel="canonical" href="https://love.21212121.xyz/tree/">
         <meta property="og:type" content="website">
         <meta property="og:title" content="爱心树 · 恋爱计时器 - 大白与小白">
         <meta property="og:description" content="大白与小白的爱心树浪漫爱情计时器，记录2019年5月20日起相伴相守的点点滴滴。">
-        <meta property="og:url" content="https://love.21212121.xyz/">
+        <meta property="og:url" content="https://love.21212121.xyz/tree/">
         <meta property="og:image" content="https://guzhicdn.21212121.xyz/asite/assets/images/521.png">
         <meta property="og:site_name" content="岁月静好">
         <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
           "@context": "https://schema.org",
           "@type": "WebPage",
           "name": "爱心树 · 恋爱计时器",
-          "url": "https://love.21212121.xyz/",
+          "url": "https://love.21212121.xyz/tree/",
           "description": "大白与小白的爱心树浪漫爱情计时器，记录2019年5月20日起相伴相守的点点滴滴。",
           "author": {
             "@type": "Person",
@@ -34,16 +34,35 @@
         }
         </script>
         
-        <link type="text/css" rel="stylesheet" href="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/default.css">
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jquery.min.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jscex.min.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jscex-parser.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jscex-jit.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jscex-builderbase.min.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jscex-async.min.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/jscex-async-powerpack.min.js"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/functions.js" charset="utf-8"></script>
-        <script type="text/javascript" src="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/love.js" charset="utf-8"></script>
+        <link rel="stylesheet" href="https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/default.css"
+              onerror="this.onerror=null;this.href='Love_files/default.css'">
+        <script>
+        const treeScripts = [
+            'jquery.min.js', 'jscex.min.js', 'jscex-parser.js', 'jscex-jit.js',
+            'jscex-builderbase.min.js', 'jscex-async.min.js', 'jscex-async-powerpack.min.js',
+            'functions.js', 'love.js'
+        ];
+        const cdnRoot = 'https://guzhicdn.21212121.xyz/asite/assets/vendor/love_tree/';
+        function treeScriptUrl(name) {
+            return name === 'functions.js' ? 'Love_files/functions.js?v=2' : cdnRoot + name;
+        }
+        for (const name of treeScripts) {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'script';
+            link.href = treeScriptUrl(name);
+            document.head.appendChild(link);
+        }
+        function loadTreeScript(url) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = url;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+        </script>
 
         <style>
         html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -51,7 +70,8 @@
         #wrap{position:relative;margin:10px auto 0;width:1100px;height:680px;transform-origin:top center;transition:transform 0.15s ease-out;}
         .mobile-seed-tip {
             display: none;
-            margin: 12px auto;
+            margin: 70px auto 12px;
+            min-height: 44px;
             padding: 7px 18px;
             background: rgba(244, 63, 94, 0.12);
             border: 1px solid rgba(244, 63, 94, 0.35);
@@ -66,11 +86,15 @@
             animation: pulseSeed 1.8s infinite;
         }
         @keyframes pulseSeed {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.65; transform: scale(0.97); }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
         }
         @media (max-width: 1100px) {
-            .mobile-seed-tip { display: inline-block; }
+            .mobile-seed-tip:not([hidden]) { display: inline-block; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mobile-seed-tip { animation: none; }
+            #wrap { transition: none; }
         }
         /* 统一悬浮胶囊导航 */
         .xb-brand-pill-container {
@@ -189,7 +213,7 @@
 
         <div id="main">
             <div id="error">亲，您使用的浏览器无法支持即将显示的内容，请换成谷歌(<a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a>)或者火狐(<a href="http://firefox.com.cn/download/">Firefox</a>)浏览器哟~</div>
-            <div id="seedTip" class="mobile-seed-tip">💖 轻触屏幕或红色爱心开始</div>
+            <button type="button" id="seedTip" class="mobile-seed-tip" hidden>轻触这里或红色爱心开始</button>
             <div id="wrap">
                <div id="text">
                     <div id="code">                 
@@ -226,10 +250,24 @@
         </div>
     
     <script>
-    </script>
-
-    <script>
-    (function(){
+    (async function(){
+        try {
+            // Jscex 插件依赖前一个脚本，回退到站内副本后再继续初始化。
+            for (const name of treeScripts) {
+                const url = treeScriptUrl(name);
+                try {
+                    await loadTreeScript(url);
+                } catch (error) {
+                    if (!url.startsWith(cdnRoot)) throw error;
+                    await loadTreeScript('Love_files/' + name);
+                }
+            }
+        } catch (error) {
+            const message = document.getElementById('error');
+            message.textContent = '动画加载失败，请检查网络后刷新页面。';
+            message.style.display = 'block';
+            return;
+        }
         var canvas = $('#canvas');
 
         if (!canvas[0].getContext) {
@@ -292,7 +330,7 @@
                 $('#wrap').css({
                     'transform': 'scale(' + currentScale + ')',
                     'transform-origin': 'top center',
-                    'margin': '0 auto'
+                    'margin': '0'
                 });
                 $('#main').css('min-height', Math.round(680 * currentScale + 80) + 'px');
             } else {
@@ -316,9 +354,7 @@
             $('#seedTip').fadeOut(400);
         }
 
-        $('#seedTip').on('click touchstart', function() {
-            startGrowing();
-        });
+        $('#seedTip').prop('hidden', false).on('click', startGrowing);
 
         canvas.on('click touchstart', function(e) {
             if (!hold) return;
